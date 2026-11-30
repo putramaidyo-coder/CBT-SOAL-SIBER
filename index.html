@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal CBT Siber & Informatika - by Putra</title>
+<style>
+* { box-sizing: border-box; font-family: sans-serif; }
+body { margin: 0; background: #f1f5f9; color: #0f172a; }
+.nav { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; position: sticky; top: 0; z-index: 10; }
+.brand { font-weight: 800; font-size: 0.95rem; color: #1d4ed8; }
+.clocks { display: flex; gap: 6px; font-size: 0.78rem; font-weight: 700; }
+.pill { background: #f8fafc; border: 1px solid #cbd5e1; padding: 5px 10px; border-radius: 6px; }
+.pill-blue { background: #eff6ff; border: 1px solid #93c5fd; color: #1d4ed8; }
+.wrap { max-width: 800px; margin: 20px auto; padding: 0 14px; }
+.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 22px; margin-bottom: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.banner { background: linear-gradient(135deg, #1e3a8a, #1d4ed8); color: #fff; padding: 22px; border-radius: 12px; margin-bottom: 18px; }
+.banner h1 { margin: 6px 0; font-size: 1.35rem; }
+.banner p { margin: 0; font-size: 0.88rem; color: #dbeafe; }
+.tag { display: inline-block; background: rgba(255,255,255,0.2); padding: 3px 10px; border-radius: 99px; font-size: 0.72rem; font-weight: 700; }
+.specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; text-align: center; }
+.spec { background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px; border-radius: 8px; }
+.spec b { display: block; color: #1d4ed8; font-size: 0.95rem; }
+.spec span { font-size: 0.72rem; color: #64748b; }
+label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 5px; }
+input { width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; margin-bottom: 14px; }
+.rules { background: #fef2f2; border-left: 4px solid #dc2626; padding: 12px; border-radius: 8px; font-size: 0.82rem; color: #7f1d1d; margin-bottom: 16px; line-height: 1.5; }
+.btn { width: 100%; padding: 14px; border: none; border-radius: 10px; font-weight: 700; font-size: 0.95rem; cursor: pointer; background: #1d4ed8; color: #fff; touch-action: manipulation; }
+.btn:active { opacity: 0.85; }
+.top-exam { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 14px; font-size: 0.82rem; }
+.viol-box { background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; padding: 4px 10px; border-radius: 6px; font-weight: 800; }
+.q-title { font-weight: 700; font-size: 1.05rem; margin: 10px 0 16px; line-height: 1.5; }
+.opt { display: block; width: 100%; text-align: left; background: #fff; border: 1.5px solid #cbd5e1; padding: 12px 14px; border-radius: 9px; margin-bottom: 9px; font-size: 0.92rem; cursor: pointer; color: #0f172a; }
+.opt.sel { background: #eff6ff; border-color: #1d4ed8; font-weight: 700; color: #1e3a8a; }
+.opt.ragu { background: #fffbeb; border-color: #d97706; font-weight: 700; color: #92400e; }
+.act-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 16px; }
+.btn-sm { padding: 11px 8px; border-radius: 8px; font-weight: 700; font-size: 0.82rem; border: 1.5px solid #cbd5e1; background: #fff; cursor: pointer; }
+.btn-ragu { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+.btn-ragu.on { background: #d97706; color: #fff; border-color: #d97706; }
+.btn-next { background: #1d4ed8; color: #fff; border: none; }
+.btn-done { background: #15803d; color: #fff; border: none; }
+.grid-num { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #e2e8f0; }
+.n-btn { height: 30px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+.n-btn.ans { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.n-btn.dbl { background: #d97706; color: #fff; border-color: #d97706; }
+.n-btn.cur { outline: 2px solid #0f172a; }
+table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+th, td { padding: 9px; border-bottom: 1px solid #e2e8f0; text-align: left; white-space: nowrap; }
+th { background: #f8fafc; }
+.rev { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin-bottom: 10px; font-size: 0.85rem; }
+.rev.ok { border-left: 4px solid #15803d; }
+.rev.no { border-left: 4px solid #b91c1c; }
+.modal { position: fixed; inset: 0; background: rgba(15,23,42,0.8); display: flex; justify-content: center; align-items: center; padding: 16px; z-index: 999; }
+.modal-box { background: #fff; border: 2px solid #dc2626; border-radius: 14px; padding: 20px; max-width: 400px; width: 100%; text-align: center; }
+.hidden { display: none !important; }
+@media (max-width: 560px) { .grid-num { grid-template-columns: repeat(6, 1fr); } .act-row { grid-template-columns: 1fr 1fr; } .act-row button:last-child { grid-column: span 2; } }
+</style>
+</head>
+<body>
+
+<div class="nav">
+<div class="brand">CBT Siber & Informatika • by Putra</div>
+<div class="clocks">
+<span class="pill" id="jam-live">--:--:--</span>
+<span class="pill pill-blue hidden" id="timer-ujian">60:00</span>
+</div>
+</div>
+
+<div class="wrap">
+<!-- HALAMAN DEPAN -->
+<div class="card" id="hal-awal">
+<div class="banner">
+<span class="tag">PORTAL UJIAN DIGITAL • BY PUTRA</span>
+<h1>Tes Keamanan Siber & Dasar Informatika</h1>
+<p>Ujian evaluasi 30 soal pilihan ganda dengan sistem pengawasan otomatis.</p>
+</div>
+<div class="specs">
+<div class="spec"><b>30 Soal</b><span>Pilihan Ganda</span></div>
+<div class="spec"><b>60 Menit</b><span>Durasi Tes</span></div>
+<div class="spec"><b>Maks. 3x</b><span>Pelanggaran = 0</span></div>
+</div>
+<label for="in-nama">Nama Lengkap Peserta *</label>
+<input type="text" id="in-nama" placeholder="Contoh: Andi Amran">
+<label for="in-kelas">Kelas / Instansi *</label>
+<input type="text" id="in-kelas" placeholder="Contoh: XII IPA 1">
+<div class="rules">
+<b>Aturan Pengawasan (by Putra):</b><br>
+• Kunci jawaban benar/salah & pembahasan tampil di akhir setelah selesai.<br>
+• Dilarang keluar web, pindah tab, screenshot, atau rekam layar.<br>
+• Tidak ada penalti waktu, namun jika <b>3x melanggar</b> ujian berhenti dan <b>nilai menjadi 0</b>.
+</div>
+<button type="button" class="btn" onclick="mulaiUjian()">Mulai Mengerjakan Ujian</button>
+</div>
+
+<!-- HALAMAN UJIAN -->
+<div class="card hidden" id="hal-ujian">
+<div class="top-exam">
+<div>Peserta: <b id="txt-nama">-</b> (<span id="txt-kelas">-</span>)</div>
+<div class="viol-box" id="txt-viol">Pelanggaran: 0 / 3</div>
+</div>
+<div style="font-size:0.8rem; font-weight:700; color:#1d4ed8;" id="txt-no">Soal 1 dari 30</div>
+<div class="q-title" id="txt-soal"></div>
+<div id="box-opsi"></div>
+<div class="act-row">
+<button type="button" class="btn-sm" id="btn-prev" onclick="pindahSoal(-1)">← Sebelumnya</button>
+<button type="button" class="btn-sm btn-ragu" id="btn-ragu" onclick="toggleRagu()">Ragu-ragu</button>
+<button type="button" class="btn-sm btn-next" id="btn-next" onclick="pindahSoal(1)">Berikutnya →</button>
+</div>
+<div class="grid-num" id="peta-soal"></div>
+</div>
+
+<!-- HALAMAN HASIL -->
+<div class="hidden" id="hal-hasil">
+<div class="card" style="text-align:center;">
+<div style="font-size:0.8rem; font-weight:800; color:#1d4ed8;" id="res-stat">UJIAN SELESAI</div>
+<div style="font-size:3rem; font-weight:900; margin:6px 0;" id="res-skor">0</div>
+<div style="font-size:0.85rem; color:#475569; margin-bottom:14px;" id="res-info">-</div>
+<button type="button" class="btn" onclick="location.reload()">Ulangi Ujian / Peserta Baru</button>
+</div>
+<div class="card">
+<div style="font-weight:800; margin-bottom:10px;">Peringkat Peserta (by Putra)</div>
+<div style="overflow-x:auto;">
+<table>
+<thead><tr><th>#</th><th>Nama</th><th>Kelas</th><th>Nilai</th><th>Betul/Salah</th><th>Waktu</th><th>Pelanggaran</th></tr></thead>
+<tbody id="tbl-rank"></tbody>
+</table>
+</div>
+</div>
+<div class="card">
+<div style="font-weight:800; margin-bottom:10px;">Koreksi Jawaban Benar & Salah</div>
+<div id="list-koreksi"></div>
+</div>
+</div>
+</div>
+
+<!-- MODAL PELANGGARAN -->
+<div class="modal hidden" id="modal-viol">
+<div class="modal-box">
+<h3 style="color:#dc2626; margin-top:0;" id="m-title">Pelanggaran Terdeteksi!</h3>
+<p style="font-size:0.88rem; color:#475569;" id="m-desc"></p>
+<button type="button" class="btn" style="background:#dc2626;" onclick="tutupModal()">Lanjutkan Ujian</button>
+</div>
+</div>
+
+<script>
+var soalData = [
+{ q: "1. Mengapa Chrome lebih cepat menerima patch zero-day dibanding Samsung Browser?", o: ["Chrome tanpa Chromium", "Google pengembang langsung Chromium tanpa jeda adaptasi One UI", "Samsung tidak punya update", "Chrome khusus PC"], a: 1, w: "Google mengembangkan Chromium langsung, sedangkan Samsung butuh penyesuaian dengan One UI." },
+{ q: "2. Skor CVSS untuk kerentanan kritis (sandbox escape / RCE) berada pada rentang...", o: ["0.1 - 3.9", "4.0 - 6.9", "7.0 - 8.9", "9.0 - 10.0"], a: 3, w: "Skor 9.0 - 10.0 adalah kategori Critical dengan dampak tertinggi." },
+{ q: "3. Apa fungsi e-Fuse pada chip keamanan Samsung Knox jika HP di-root?", o: ["Mempercepat CPU", "Putus permanen (0x1) dan mengunci Folder Aman", "Menghapus kontak", "Mengaktifkan mode pesawat"], a: 1, w: "e-Fuse putus secara fisik dan tidak bisa dikembalikan meski reset pabrik." },
+{ q: "4. Algoritma enkripsi simetris standar industri pada arsip 7-Zip adalah...", o: ["HTTP-80", "AES-256", "HTML5", "DNS-53"], a: 1, w: "AES-256 adalah standar enkripsi modern 256-bit." },
+{ q: "5. Perbedaan utama jurusan Ilmu Komputer dan Sistem Informasi adalah...", o: ["Ilmu Komputer fokus algoritma/rekayasa sistem, Sistem Informasi fokus TI untuk bisnis", "Ilmu Komputer tanpa coding", "Sistem Informasi hanya merakit PC", "Keduanya sama persis"], a: 0, w: "Ilmu Komputer mendalami komputasi teknis, sedangkan Sistem Informasi menjembatani TI dengan bisnis." },
+{ q: "6. Perintah SQL untuk mengambil data nama peserta yang aktif adalah...", o: ["DELETE nama FROM peserta;", "SELECT nama FROM peserta WHERE status='aktif';", "INSERT INTO peserta;", "DROP TABLE peserta;"], a: 1, w: "SELECT digunakan untuk membaca data sesuai filter WHERE." },
+{ q: "7. Manipulasi psikologis korban agar menyerahkan OTP atau menginstal APK palsu disebut...", o: ["Social Engineering & Phishing", "Defragmentasi", "Overclocking", "Load Balancing"], a: 0, w: "Phishing mengeksploitasi kelengahan manusia untuk mencuri kredensial." },
+{ q: "8. Sekolah kedinasan keamanan siber di bawah naungan BSSN adalah...", o: ["PKN STAN", "Poltek SSN", "IPDN", "STIS"], a: 1, w: "Politeknik Siber dan Sandi Negara (Poltek SSN) berada di bawah BSSN." },
+{ q: "9. Pada Python, struktur 'if nilai >= 75:' berfungsi untuk...", o: ["Perulangan tanpa henti", "Percabangan logika bersyarat", "Menghapus RAM", "Membuat database"], a: 1, w: "Pernyataan if menjalankan blok perintah jika kondisi bernilai True." },
+{ q: "10. Mengapa HTTPS lebih aman daripada HTTP di Wi-Fi publik?", o: ["Mengenkripsi lalu lintas data dengan SSL/TLS", "Memblokir semua gambar", "Mematikan Wi-Fi otomatis", "Tanpa alamat IP"], a: 0, w: "Enkripsi TLS mencegah penyadapan data di jaringan publik." },
+{ q: "11. Tujuan utama Multi-Factor Authentication (2FA/MFA) adalah...", o: ["Mempercepat download", "Menambah lapisan verifikasi selain password", "Mengganti username", "Hemat baterai"], a: 1, w: "MFA melindungi akun meski kata sandi utama sudah bocor." },
+{ q: "12. Malware yang mengenkripsi file korban lalu meminta tebusan disebut...", o: ["Adware", "Ransomware", "Firewall", "Compiler"], a: 1, w: "Ransomware menyandera data menggunakan enkripsi." },
+{ q: "13. Sistem yang menerjemahkan nama domain menjadi alamat IP adalah...", o: ["DNS", "DHCP", "BIOS", "SSD"], a: 0, w: "Domain Name System (DNS) memetakan domain ke IP." },
+{ q: "14. Peran utama JavaScript pada halaman web adalah...", o: ["Kerangka dasar saja", "Memberikan interaktivitas dan logika dinamis", "Menggantikan OS", "Menyimpan file di hard disk"], a: 1, w: "JavaScript mengatur logika dan interaksi elemen web." },
+{ q: "15. Perbedaan fungsi Hash (SHA-256) dengan Enkripsi (AES) adalah...", o: ["Hash satu arah (tidak bisa dibalik), enkripsi dua arah pakai kunci", "Hash khusus video", "Enkripsi tanpa kunci", "Keduanya terbaca langsung"], a: 0, w: "Hash bersifat satu arah untuk verifikasi integritas/password." },
+{ q: "16. Serangan DDoS bertujuan untuk...", o: ["Mencuri kode sumber", "Membanjiri server dengan trafik palsu hingga lumpuh", "Memperbaiki router", "Mempercepat database"], a: 1, w: "DDoS menghabiskan kapasitas jaringan dan server target." },
+{ q: "17. Fungsi output teks standar pada bahasa pemrograman C adalah...", o: ["scanf()", "printf()", "malloc()", "free()"], a: 1, w: "printf() mencetak teks ke layar, scanf() membaca input." },
+{ q: "18. Konsep 'Principle of Least Privilege' berarti...", o: ["Semua user jadi admin", "Memberikan hak akses minimum sesuai kebutuhan tugas", "Password tidak pernah diganti", "Semua port dibuka"], a: 1, w: "Pembatasan hak akses meminimalkan dampak peretasan akun." },
+{ q: "19. Celah keamanan baru yang belum memiliki tambalan resmi disebut...", o: ["Zero-Day Vulnerability", "Open Source", "Beta Release", "Cache"], a: 0, w: "Zero-Day berarti belum ada patch resmi dari pengembang." },
+{ q: "20. Sistem penyaring lalu lintas jaringan masuk dan keluar disebut...", o: ["Firewall", "Defragmenter", "Spreadsheet", "Editor"], a: 0, w: "Firewall memblokir koneksi yang melanggar aturan keamanan." },
+{ q: "21. Struktur data dengan prinsip LIFO (Last In, First Out) adalah...", o: ["Queue", "Stack", "Array", "Table"], a: 1, w: "Stack mengeluarkan elemen terakhir yang masuk terlebih dahulu." },
+{ q: "22. Penyisipan perintah SQL berbahaya melalui form input web disebut...", o: ["SQL Injection", "Brute Force", "Overheat", "Mirroring"], a: 0, w: "SQL Injection terjadi akibat input tidak divalidasi." },
+{ q: "23. Inti sistem operasi yang menghubungkan hardware dan software adalah...", o: ["Kernel", "Wallpaper", "Browser", "Taskbar"], a: 0, w: "Kernel mengelola CPU, memori, dan perangkat keras." },
+{ q: "24. Fitur isolasi antar-tab pada browser modern disebut...", o: ["Sandboxing", "Bookmarking", "Autofill", "Dark Mode"], a: 0, w: "Sandboxing mencegah celah di satu tab merusak sistem." },
+{ q: "25. Kunci yang dibagikan terbuka pada kriptografi asimetris adalah...", o: ["Public Key", "Private Key", "Master PIN", "Seed"], a: 0, w: "Public key digunakan untuk mengenkripsi pesan ke penerima." },
+{ q: "26. Protokol remote terminal terenkripsi ke server Linux adalah...", o: ["SSH", "Telnet", "FTP", "HTTP"], a: 0, w: "Secure Shell (SSH) mengenkripsi sesi remote." },
+{ q: "27. Dalam sistem biner komputer, 1 Byte sama dengan...", o: ["4 bit", "8 bit", "16 bit", "32 bit"], a: 1, w: "1 Byte terdiri dari 8 bit." },
+{ q: "28. Mengapa instalasi file .apk dari chat tidak resmi sangat berbahaya?", o: ["Sering disisipi trojan pencuri OTP dan m-banking", "Ukuran selalu 50 GB", "Mematikan layar", "Khusus komputer"], a: 0, w: "File APK luar toko resmi melewati pemindaian keamanan." },
+{ q: "29. Catatan aktivitas sistem untuk audit forensik siber disebut...", o: ["Audit / System Log", "Cache", "Recycle Bin", "Screensaver"], a: 0, w: "Log mencatat kronologi peristiwa pada sistem." },
+{ q: "30. Pengujian keamanan sistem secara legal dengan izin pemilik disebut...", o: ["Penetration Testing", "Defacing Ilegal", "Carding", "Extortion"], a: 0, w: "Penetration testing dilakukan secara sah untuk menutup celah." }
+];
+
+var pNama = "", pKelas = "", idx = 0, jwb = [], ragu = [], sisaDetik = 3600, tUjian = null, tMulai = 0, pelanggaran = 0, aktif = false, lastViol = 0;
+
+function p2(n) { return n < 10 ? "0" + n : "" + n; }
+setInterval(function() {
+var d = new Date();
+document.getElementById("jam-live").textContent = p2(d.getHours()) + ":" + p2(d.getMinutes()) + ":" + p2(d.getSeconds()) + " WIB";
+}, 1000);
+
+function catatPelanggaran(ket) {
+if (!aktif) return;
+var now = Date.now();
+if (now - lastViol < 1500) return;
+lastViol = now;
+pelanggaran++;
+document.getElementById("txt-viol").textContent = "Pelanggaran: " + pelanggaran + " / 3";
+if (pelanggaran >= 3) {
+selesaiUjian(true);
+} else {
+document.getElementById("m-title").textContent = "Pelanggaran Ke-" + pelanggaran + "!";
+document.getElementById("m-desc").textContent = ket + " Jika mencapai 3x pelanggaran, ujian berhenti dan nilai menjadi 0.";
+document.getElementById("modal-viol").classList.remove("hidden");
+}
+}
+
+document.addEventListener("visibilitychange", function() { if (document.hidden && aktif) catatPelanggaran("Keluar dari halaman web / pindah aplikasi."); });
+window.addEventListener("blur", function() { if (aktif) catatPelanggaran("Membuka panel screenshot / rekam layar / keluar jendela."); });
+document.addEventListener("keyup", function(e) { if (aktif && (e.key === "PrintScreen" || e.keyCode === 44)) catatPelanggaran("Terdeteksi menekan tombol Screenshot."); });
+
+function mulaiUjian() {
+pNama = document.getElementById("in-nama").value.trim();
+pKelas = document.getElementById("in-kelas").value.trim();
+if (!pNama || !pKelas) {
+alert("Isi Nama Lengkap dan Kelas terlebih dahulu!");
+return;
+}
+idx = 0; pelanggaran = 0; aktif = true; tMulai = Date.now(); sisaDetik = 3600;
+jwb = []; ragu = [];
+for (var i = 0; i < soalData.length; i++) { jwb.push(null); ragu.push(false); }
+
+document.getElementById("txt-nama").textContent = pNama;
+document.getElementById("txt-kelas").textContent = pKelas;
+document.getElementById("txt-viol").textContent = "Pelanggaran: 0 / 3";
+document.getElementById("hal-awal").classList.add("hidden");
+document.getElementById("hal-ujian").classList.remove("hidden");
+
+var tBox = document.getElementById("timer-ujian");
+tBox.classList.remove("hidden");
+clearInterval(tUjian);
+tUjian = setInterval(function() {
+sisaDetik--;
+tBox.textContent = p2(Math.floor(sisaDetik / 60)) + ":" + p2(sisaDetik % 60);
+if (sisaDetik <= 0) selesaiUjian(false);
+}, 1000);
+
+buatPeta();
+tampilSoal();
+}
+
+function buatPeta() {
+var box = document.getElementById("peta-soal");
+box.innerHTML = "";
+for (var i = 0; i < soalData.length; i++) {
+var b = document.createElement("button");
+b.type = "button";
+b.className = "n-btn";
+b.id = "nb-" + i;
+b.textContent = i + 1;
+b.setAttribute("onclick", "lompatSoal(" + i + ")");
+box.appendChild(b);
+}
+}
+
+function lompatSoal(n) { idx = n; tampilSoal(); }
+
+function tampilSoal() {
+var item = soalData[idx];
+document.getElementById("txt-no").textContent = "Soal " + (idx + 1) + " dari " + soalData.length;
+document.getElementById("txt-soal").textContent = item.q;
+var opsiBox = document.getElementById("box-opsi");
+opsiBox.innerHTML = "";
+var abjad = ["A", "B", "C", "D"];
+for (var i = 0; i < item.o.length; i++) {
+var btn = document.createElement("button");
+btn.type = "button";
+btn.className = "opt" + (jwb[idx] === i ? (ragu[idx] ? " ragu" : " sel") : "");
+btn.textContent = abjad[i] + ". " + item.o[i];
+btn.setAttribute("onclick", "pilihJwb(" + i + ")");
+opsiBox.appendChild(btn);
+}
+var rBtn = document.getElementById("btn-ragu");
+rBtn.className = "btn-sm btn-ragu" + (ragu[idx] ? " on" : "");
+document.getElementById("btn-prev").disabled = (idx === 0);
+var nBtn = document.getElementById("btn-next");
+if (idx === soalData.length - 1) {
+nBtn.textContent = "Selesai Ujian";
+nBtn.className = "btn-sm btn-done";
+} else {
+nBtn.textContent = "Berikutnya \u2192";
+nBtn.className = "btn-sm btn-next";
+}
+for (var k = 0; k < soalData.length; k++) {
+var nb = document.getElementById("nb-" + k);
+nb.className = "n-btn" + (ragu[k] ? " dbl" : (jwb[k] !== null ? " ans" : "")) + (k === idx ? " cur" : "");
+}
+}
+
+function pilihJwb(o) { jwb[idx] = o; tampilSoal(); }
+function toggleRagu() { ragu[idx] = !ragu[idx]; tampilSoal(); }
+function pindahSoal(arah) {
+if (arah === 1 && idx === soalData.length - 1) {
+selesaiUjian(false);
+} else if (idx + arah >= 0 && idx + arah < soalData.length) {
+idx += arah;
+tampilSoal();
+}
+}
+function tutupModal() { document.getElementById("modal-viol").classList.add("hidden"); }
+
+function selesaiUjian(kenaNol) {
+aktif = false;
+clearInterval(tUjian);
+document.getElementById("modal-viol").classList.add("hidden");
+document.getElementById("timer-ujian").classList.add("hidden");
+document.getElementById("hal-ujian").classList.add("hidden");
+document.getElementById("hal-hasil").classList.remove("hidden");
+
+var dur = Math.max(1, Math.round((Date.now() - tMulai) / 1000));
+var durStr = p2(Math.floor(dur / 60)) + ":" + p2(dur % 60);
+var betul = 0, salah = 0;
+for (var i = 0; i < soalData.length; i++) {
+if (jwb[i] === soalData[i].a) betul++; else salah++;
+}
+var nilai = kenaNol ? 0 : Math.round((betul / soalData.length) * 100);
+
+document.getElementById("res-stat").textContent = kenaNol ? "PELANGGARAN 3X (NILAI 0)" : "UJIAN SELESAI";
+document.getElementById("res-skor").textContent = nilai;
+document.getElementById("res-skor").style.color = kenaNol ? "#dc2626" : "#1d4ed8";
+document.getElementById("res-info").textContent = pNama + " (" + pKelas + ") | Betul: " + betul + ", Salah: " + salah + " | Waktu: " + durStr + " | Pelanggaran: " + pelanggaran + "x";
+
+var key = "rank_cbt_putra";
+var data = [];
+try { data = JSON.parse(localStorage.getItem(key)) || []; } catch (e) {}
+data.push({ nama: pNama, kelas: pKelas, nilai: nilai, bs: betul + " / " + salah, wSec: dur, wStr: durStr, viol: pelanggaran });
+data.sort(function(a, b) { return b.nilai !== a.nilai ? b.nilai - a.nilai : a.wSec - b.wSec; });
+try { localStorage.setItem(key, JSON.stringify(data)); } catch (e) {}
+
+var tb = document.getElementById("tbl-rank");
+tb.innerHTML = "";
+for (var r = 0; r < data.length; r++) {
+var tr = document.createElement("tr");
+tr.innerHTML = "<td>#" + (r + 1) + "</td><td>" + data[r].nama + "</td><td>" + data[r].kelas + "</td><td><b>" + data[r].nilai + "</b></td><td>" + data[r].bs + "</td><td>" + data[r].wStr + "</td><td>" + data[r].viol + "x</td>";
+tb.appendChild(tr);
+}
+
+var kor = document.getElementById("list-koreksi");
+kor.innerHTML = "";
+var abj = ["A", "B", "C", "D"];
+for (var j = 0; j < soalData.length; j++) {
+var s = soalData[j], bnr = jwb[j] === s.a;
+var d = document.createElement("div");
+d.className = "rev " + (bnr ? "ok" : "no");
+d.innerHTML = "<b>" + s.q + "</b><br>" +
+"Jawaban Anda: <b style='color:" + (bnr ? "#15803d" : "#b91c1c") + "'>" + (jwb[j] !== null ? abj[jwb[j]] + ". " + s.o[jwb[j]] : "Kosong") + "</b><br>" +
+"Kunci: <b style='color:#15803d'>" + abj[s.a] + ". " + s.o[s.a] + "</b><br>" +
+"<span style='color:#475569'>Keterangan: " + s.w + "</span>";
+kor.appendChild(d);
+}
+}
+</script>
+</body>
+</html>
