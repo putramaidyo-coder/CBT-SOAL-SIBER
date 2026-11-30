@@ -2,77 +2,366 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portal CBT Siber & Informatika - by Putra</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Portal CBT Terkunci Siber & Informatika - by Putra</title>
 <style>
-* { box-sizing: border-box; font-family: sans-serif; }
-body { margin: 0; background: #f1f5f9; color: #0f172a; }
-.nav { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; position: sticky; top: 0; z-index: 10; }
-.brand { font-weight: 800; font-size: 0.95rem; color: #1d4ed8; }
-.clocks { display: flex; gap: 6px; font-size: 0.78rem; font-weight: 700; }
-.pill { background: #f8fafc; border: 1px solid #cbd5e1; padding: 5px 10px; border-radius: 6px; }
-.pill-blue { background: #eff6ff; border: 1px solid #93c5fd; color: #1d4ed8; }
-.wrap { max-width: 800px; margin: 20px auto; padding: 0 14px; }
-.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 22px; margin-bottom: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
-.banner { background: linear-gradient(135deg, #1e3a8a, #1d4ed8); color: #fff; padding: 22px; border-radius: 12px; margin-bottom: 18px; }
+:root {
+--bg-page: #f4f6f9;
+--surface: #ffffff;
+--surface-soft: #f8fafc;
+--text-main: #0f172a;
+--text-secondary: #475569;
+--primary: #1d4ed8;
+--primary-dark: #1e3a8a;
+--primary-light: #eff6ff;
+--border: #cbd5e1;
+--border-soft: #e2e8f0;
+--success: #15803d;
+--success-bg: #f0fdf4;
+--success-border: #86efac;
+--danger: #b91c1c;
+--danger-bg: #fef2f2;
+--danger-border: #fca5a5;
+--doubt: #d97706;
+--doubt-bg: #fffbeb;
+--doubt-border: #fcd34d;
+}
+
+* { box-sizing: border-box; font-family: sans-serif; -webkit-tap-highlight-color: transparent; }
+
+body {
+margin: 0;
+background: var(--bg-page);
+color: var(--text-main);
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+user-select: none;
+-webkit-user-select: none;
+overflow-x: hidden;
+}
+
+/* KEYFRAMES ANIMASI HALAMAN & ELEMEN */
+@keyframes pageEnter {
+0% { opacity: 0; transform: translateY(18px) scale(0.985); }
+100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes slideFromRight {
+0% { opacity: 0; transform: translateX(22px); }
+100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideFromLeft {
+0% { opacity: 0; transform: translateX(-22px); }
+100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scorePop {
+0% { opacity: 0; transform: scale(0.65); }
+70% { transform: scale(1.06); }
+100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes modalEnter {
+0% { opacity: 0; transform: scale(0.88) translateY(12px); }
+100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes fadeOverlay {
+0% { opacity: 0; }
+100% { opacity: 1; }
+}
+
+@keyframes pulseDot {
+0%, 100% { transform: scale(1); opacity: 1; }
+50% { transform: scale(1.35); opacity: 0.65; }
+}
+
+.page-anim {
+animation: pageEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anim-next {
+animation: slideFromRight 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anim-prev {
+animation: slideFromLeft 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* NAVBAR UTAMA */
+.nav {
+background: #fff;
+border-bottom: 1px solid var(--border-soft);
+padding: 11px 16px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 8px;
+position: sticky;
+top: 0;
+z-index: 100;
+box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.brand { font-weight: 800; font-size: 0.94rem; color: var(--primary); }
+.brand small { display: block; font-size: 0.72rem; color: var(--text-secondary); font-weight: 600; }
+.clocks { display: flex; gap: 6px; font-size: 0.78rem; font-weight: 700; align-items: center; }
+.pill { background: var(--surface-soft); border: 1px solid var(--border); padding: 5px 10px; border-radius: 6px; transition: all 0.25s ease; }
+.pill-blue { background: var(--primary-light); border: 1px solid #93c5fd; color: var(--primary); font-weight: 800; }
+.pill-red { background: var(--danger-bg); border: 1px solid var(--danger-border); color: var(--danger); }
+
+/* STATUS BAR TELEMETRI HP PENGGUNA */
+.device-bar {
+background: #0f172a;
+color: #e2e8f0;
+padding: 7px 16px;
+font-size: 0.74rem;
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 8px;
+border-bottom: 1px solid #1e293b;
+}
+
+.dev-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.dev-item { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; transition: color 0.25s ease; }
+.dot-online { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block; animation: pulseDot 2s infinite; }
+.dot-offline { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; display: inline-block; }
+.lock-badge {
+background: rgba(34, 197, 94, 0.18);
+color: #86efac;
+border: 1px solid rgba(34, 197, 94, 0.4);
+padding: 2px 9px;
+border-radius: 99px;
+font-weight: 700;
+transition: all 0.3s ease;
+}
+.lock-badge.warn { background: rgba(239, 68, 68, 0.25); color: #fca5a5; border-color: rgba(239, 68, 68, 0.5); }
+
+/* KONTEN */
+.wrap { flex: 1; width: 100%; max-width: 820px; margin: 20px auto; padding: 0 14px; }
+.card {
+background: #fff;
+border: 1px solid var(--border-soft);
+border-radius: 14px;
+padding: 22px;
+margin-bottom: 16px;
+box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.banner {
+background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+color: #fff;
+padding: 22px;
+border-radius: 12px;
+margin-bottom: 18px;
+}
 .banner h1 { margin: 6px 0; font-size: 1.35rem; }
-.banner p { margin: 0; font-size: 0.88rem; color: #dbeafe; }
+.banner p { margin: 0; font-size: 0.88rem; color: #dbeafe; line-height: 1.45; }
 .tag { display: inline-block; background: rgba(255,255,255,0.2); padding: 3px 10px; border-radius: 99px; font-size: 0.72rem; font-weight: 700; }
+
 .specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; text-align: center; }
-.spec { background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px; border-radius: 8px; }
-.spec b { display: block; color: #1d4ed8; font-size: 0.95rem; }
+.spec {
+background: var(--surface-soft);
+border: 1px solid var(--border-soft);
+padding: 10px;
+border-radius: 8px;
+transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.spec:hover { transform: translateY(-2px); border-color: #93c5fd; }
+.spec b { display: block; color: var(--primary); font-size: 0.95rem; }
 .spec span { font-size: 0.72rem; color: #64748b; }
+
 label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 5px; }
-input { width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; margin-bottom: 14px; }
-.rules { background: #fef2f2; border-left: 4px solid #dc2626; padding: 12px; border-radius: 8px; font-size: 0.82rem; color: #7f1d1d; margin-bottom: 16px; line-height: 1.5; }
-.btn { width: 100%; padding: 14px; border: none; border-radius: 10px; font-weight: 700; font-size: 0.95rem; cursor: pointer; background: #1d4ed8; color: #fff; touch-action: manipulation; }
-.btn:active { opacity: 0.85; }
-.top-exam { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 14px; font-size: 0.82rem; }
-.viol-box { background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; padding: 4px 10px; border-radius: 6px; font-weight: 800; }
+input {
+width: 100%;
+padding: 11px 12px;
+border: 1.5px solid var(--border);
+border-radius: 8px;
+font-size: 0.95rem;
+margin-bottom: 14px;
+user-select: text;
+-webkit-user-select: text;
+transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+input:focus {
+outline: none;
+border-color: var(--primary);
+box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+}
+
+.rules {
+background: var(--danger-bg);
+border-left: 4px solid #dc2626;
+padding: 12px 14px;
+border-radius: 8px;
+font-size: 0.82rem;
+color: #7f1d1d;
+margin-bottom: 16px;
+line-height: 1.55;
+}
+
+button {
+touch-action: manipulation;
+cursor: pointer;
+transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+button:active:not(:disabled) {
+transform: scale(0.97);
+}
+
+.btn {
+width: 100%;
+padding: 14px;
+border: none;
+border-radius: 10px;
+font-weight: 700;
+font-size: 0.95rem;
+background: var(--primary);
+color: #fff;
+box-shadow: 0 4px 12px rgba(29, 78, 216, 0.22);
+}
+.btn:hover { background: var(--primary-dark); }
+
+/* UJIAN */
+.top-exam { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-soft); padding-bottom: 10px; margin-bottom: 14px; font-size: 0.82rem; flex-wrap: wrap; gap: 6px; }
+.viol-box { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); padding: 4px 10px; border-radius: 6px; font-weight: 800; transition: transform 0.2s ease; }
 .q-title { font-weight: 700; font-size: 1.05rem; margin: 10px 0 16px; line-height: 1.5; }
-.opt { display: block; width: 100%; text-align: left; background: #fff; border: 1.5px solid #cbd5e1; padding: 12px 14px; border-radius: 9px; margin-bottom: 9px; font-size: 0.92rem; cursor: pointer; color: #0f172a; }
-.opt.sel { background: #eff6ff; border-color: #1d4ed8; font-weight: 700; color: #1e3a8a; }
-.opt.ragu { background: #fffbeb; border-color: #d97706; font-weight: 700; color: #92400e; }
+.opt {
+display: block;
+width: 100%;
+text-align: left;
+background: #fff;
+border: 1.5px solid var(--border);
+padding: 12px 14px;
+border-radius: 9px;
+margin-bottom: 9px;
+font-size: 0.92rem;
+color: var(--text-main);
+line-height: 1.45;
+}
+.opt:hover { border-color: #93c5fd; background: #f8fafc; }
+.opt.sel {
+background: var(--primary-light);
+border-color: var(--primary);
+font-weight: 700;
+color: var(--primary-dark);
+transform: translateX(4px);
+}
+.opt.ragu {
+background: var(--doubt-bg);
+border-color: var(--doubt);
+font-weight: 700;
+color: #92400e;
+transform: translateX(4px);
+}
+
 .act-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 16px; }
-.btn-sm { padding: 11px 8px; border-radius: 8px; font-weight: 700; font-size: 0.82rem; border: 1.5px solid #cbd5e1; background: #fff; cursor: pointer; }
-.btn-ragu { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
-.btn-ragu.on { background: #d97706; color: #fff; border-color: #d97706; }
-.btn-next { background: #1d4ed8; color: #fff; border: none; }
-.btn-done { background: #15803d; color: #fff; border: none; }
-.grid-num { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #e2e8f0; }
-.n-btn { height: 30px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
-.n-btn.ans { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
-.n-btn.dbl { background: #d97706; color: #fff; border-color: #d97706; }
-.n-btn.cur { outline: 2px solid #0f172a; }
+.btn-sm { padding: 11px 8px; border-radius: 8px; font-weight: 700; font-size: 0.82rem; border: 1.5px solid var(--border); background: #fff; color: var(--text-main); }
+.btn-sm:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-ragu { background: var(--doubt-bg); border-color: var(--doubt-border); color: #92400e; }
+.btn-ragu.on { background: var(--doubt); color: #fff; border-color: var(--doubt); }
+.btn-next { background: var(--primary); color: #fff; border: none; }
+.btn-done { background: var(--success); color: #fff; border: none; }
+
+.grid-num { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-soft); }
+.n-btn { height: 30px; border: 1px solid var(--border); background: var(--surface-soft); border-radius: 6px; font-size: 0.75rem; font-weight: 700; }
+.n-btn.ans { background: var(--primary); color: #fff; border-color: var(--primary); }
+.n-btn.dbl { background: var(--doubt); color: #fff; border-color: var(--doubt); }
+.n-btn.cur { outline: 2px solid #0f172a; transform: scale(1.06); }
+
+/* HASIL & PERINGKAT */
+.score-anim {
+display: inline-block;
+animation: scorePop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
 table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
-th, td { padding: 9px; border-bottom: 1px solid #e2e8f0; text-align: left; white-space: nowrap; }
-th { background: #f8fafc; }
-.rev { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin-bottom: 10px; font-size: 0.85rem; }
-.rev.ok { border-left: 4px solid #15803d; }
-.rev.no { border-left: 4px solid #b91c1c; }
-.modal { position: fixed; inset: 0; background: rgba(15,23,42,0.8); display: flex; justify-content: center; align-items: center; padding: 16px; z-index: 999; }
-.modal-box { background: #fff; border: 2px solid #dc2626; border-radius: 14px; padding: 20px; max-width: 400px; width: 100%; text-align: center; }
+th, td { padding: 9px; border-bottom: 1px solid var(--border-soft); text-align: left; white-space: nowrap; }
+th { background: var(--surface-soft); }
+.rev {
+border: 1px solid var(--border-soft);
+border-radius: 10px;
+padding: 12px;
+margin-bottom: 10px;
+font-size: 0.85rem;
+line-height: 1.45;
+transition: transform 0.2s ease;
+}
+.rev.ok { border-left: 4px solid var(--success); }
+.rev.no { border-left: 4px solid var(--danger); }
+
+/* MODAL PELANGGARAN */
+.modal {
+position: fixed;
+inset: 0;
+background: rgba(15,23,42,0.88);
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 16px;
+z-index: 99999;
+animation: fadeOverlay 0.22s ease forwards;
+}
+.modal-box {
+background: #fff;
+border: 2px solid #dc2626;
+border-radius: 14px;
+padding: 22px;
+max-width: 400px;
+width: 100%;
+text-align: center;
+box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+animation: modalEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 .hidden { display: none !important; }
-@media (max-width: 560px) { .grid-num { grid-template-columns: repeat(6, 1fr); } .act-row { grid-template-columns: 1fr 1fr; } .act-row button:last-child { grid-column: span 2; } }
+.footer { text-align: center; font-size: 0.76rem; color: var(--text-secondary); padding: 14px; }
+@media (max-width: 560px) {
+.grid-num { grid-template-columns: repeat(6, 1fr); }
+.act-row { grid-template-columns: 1fr 1fr; }
+.act-row button:last-child { grid-column: span 2; }
+}
 </style>
 </head>
 <body>
 
+<!-- NAVBAR UTAMA -->
 <div class="nav">
-<div class="brand">CBT Siber & Informatika • by Putra</div>
+<div class="brand">
+CBT Keamanan Siber & Informatika
+<small>Sistem Ujian Terawasi • by Putra</small>
+</div>
 <div class="clocks">
 <span class="pill" id="jam-live">--:--:--</span>
 <span class="pill pill-blue hidden" id="timer-ujian">60:00</span>
 </div>
 </div>
 
+<!-- STATUS BAR TELEMETRI HP PENGGUNA -->
+<div class="device-bar">
+<div class="dev-group">
+<span class="dev-item" id="stat-batre">🔋 Baterai: Memuat...</span>
+<span class="dev-item" id="stat-net"><span class="dot-online"></span> Internet: Online</span>
+<span class="dev-item" id="stat-os">📱 Perangkat: -</span>
+</div>
+<div class="dev-group">
+<span class="dev-item" id="stat-layar">Layar: -</span>
+<span class="lock-badge" id="stat-kunci">🔓 Mode Siaga</span>
+</div>
+</div>
+
 <div class="wrap">
 <!-- HALAMAN DEPAN -->
-<div class="card" id="hal-awal">
+<div class="card page-anim" id="hal-awal">
 <div class="banner">
-<span class="tag">PORTAL UJIAN DIGITAL • BY PUTRA</span>
+<span class="tag">PORTAL UJIAN DIGITAL TERKUNCI • BY PUTRA</span>
 <h1>Tes Keamanan Siber & Dasar Informatika</h1>
-<p>Ujian evaluasi 30 soal pilihan ganda dengan sistem pengawasan otomatis.</p>
+<p>Ujian evaluasi 30 soal pilihan ganda dengan penguncian layar otomatis dan pemantauan perangkat real-time.</p>
 </div>
 <div class="specs">
 <div class="spec"><b>30 Soal</b><span>Pilihan Ganda</span></div>
@@ -84,12 +373,13 @@ th { background: #f8fafc; }
 <label for="in-kelas">Kelas / Instansi *</label>
 <input type="text" id="in-kelas" placeholder="Contoh: XII IPA 1">
 <div class="rules">
-<b>Aturan Pengawasan (by Putra):</b><br>
-• Kunci jawaban benar/salah & pembahasan tampil di akhir setelah selesai.<br>
-• Dilarang keluar web, pindah tab, screenshot, atau rekam layar.<br>
-• Tidak ada penalti waktu, namun jika <b>3x melanggar</b> ujian berhenti dan <b>nilai menjadi 0</b>.
+<b>Aturan Penguncian & Pengawasan (by Putra):</b><br>
+• Layar otomatis dikunci ke mode layar penuh (Fullscreen) dan tombol kembali dinonaktifkan.<br>
+• Dilarang keluar web, pindah tab, split-screen, screenshot, atau rekam layar.<br>
+• Kunci jawaban benar/salah & pembahasan tampil lengkap setelah ujian selesai.<br>
+• Tidak ada penalti waktu, namun jika tercatat <b>3x pelanggaran</b> ujian berhenti dan <b>nilai menjadi 0</b>.
 </div>
-<button type="button" class="btn" onclick="mulaiUjian()">Mulai Mengerjakan Ujian</button>
+<button type="button" class="btn" onclick="mulaiUjian()">🔒 Kunci Layar & Mulai Ujian</button>
 </div>
 
 <!-- HALAMAN UJIAN -->
@@ -98,9 +388,11 @@ th { background: #f8fafc; }
 <div>Peserta: <b id="txt-nama">-</b> (<span id="txt-kelas">-</span>)</div>
 <div class="viol-box" id="txt-viol">Pelanggaran: 0 / 3</div>
 </div>
+<div id="soal-stage">
 <div style="font-size:0.8rem; font-weight:700; color:#1d4ed8;" id="txt-no">Soal 1 dari 30</div>
 <div class="q-title" id="txt-soal"></div>
 <div id="box-opsi"></div>
+</div>
 <div class="act-row">
 <button type="button" class="btn-sm" id="btn-prev" onclick="pindahSoal(-1)">← Sebelumnya</button>
 <button type="button" class="btn-sm btn-ragu" id="btn-ragu" onclick="toggleRagu()">Ragu-ragu</button>
@@ -113,7 +405,7 @@ th { background: #f8fafc; }
 <div class="hidden" id="hal-hasil">
 <div class="card" style="text-align:center;">
 <div style="font-size:0.8rem; font-weight:800; color:#1d4ed8;" id="res-stat">UJIAN SELESAI</div>
-<div style="font-size:3rem; font-weight:900; margin:6px 0;" id="res-skor">0</div>
+<div style="font-size:3rem; font-weight:900; margin:6px 0;" class="score-anim" id="res-skor">0</div>
 <div style="font-size:0.85rem; color:#475569; margin-bottom:14px;" id="res-info">-</div>
 <button type="button" class="btn" onclick="location.reload()">Ulangi Ujian / Peserta Baru</button>
 </div>
@@ -133,16 +425,92 @@ th { background: #f8fafc; }
 </div>
 </div>
 
+<div class="footer">Portal Evaluasi CBT Terkunci • Dibuat <strong>by Putra</strong></div>
+
 <!-- MODAL PELANGGARAN -->
 <div class="modal hidden" id="modal-viol">
 <div class="modal-box">
 <h3 style="color:#dc2626; margin-top:0;" id="m-title">Pelanggaran Terdeteksi!</h3>
-<p style="font-size:0.88rem; color:#475569;" id="m-desc"></p>
-<button type="button" class="btn" style="background:#dc2626;" onclick="tutupModal()">Lanjutkan Ujian</button>
+<p style="font-size:0.88rem; color:#475569; line-height:1.5;" id="m-desc"></p>
+<button type="button" class="btn" style="background:#dc2626;" onclick="tutupModal()">Kunci Ulang Layar & Lanjutkan</button>
 </div>
 </div>
 
 <script>
+// FUNGSI PEMICU ANIMASI HALAMAN & SOAL
+function triggerPageAnim(el) {
+el.classList.remove("page-anim");
+void el.offsetWidth;
+el.classList.add("page-anim");
+}
+
+function triggerStageAnim(direction) {
+var stage = document.getElementById("soal-stage");
+stage.classList.remove("anim-next", "anim-prev");
+void stage.offsetWidth;
+stage.classList.add(direction === "prev" ? "anim-prev" : "anim-next");
+}
+
+// 1. STATUS BAR TELEMETRI PERANGKAT (BATERAI, INTERNET, OS, LAYAR)
+function initTelemetry() {
+var ua = navigator.userAgent || "";
+var osName = "Perangkat Web";
+if (/Android/i.test(ua)) osName = "Android";
+else if (/iPhone|iPad|iPod/i.test(ua)) osName = "iOS / iPadOS";
+else if (/Windows/i.test(ua)) osName = "Windows PC";
+else if (/Mac/i.test(ua)) osName = "macOS";
+else if (/Linux/i.test(ua)) osName = "Linux";
+document.getElementById("stat-os").innerHTML = "📱 OS: " + osName;
+
+function updateScreenInfo() {
+document.getElementById("stat-layar").textContent = "Layar: " + window.innerWidth + "x" + window.innerHeight;
+}
+updateScreenInfo();
+window.addEventListener("resize", updateScreenInfo);
+
+function updateNetworkInfo() {
+var netEl = document.getElementById("stat-net");
+var online = navigator.onLine;
+var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+var netType = "";
+if (conn && conn.effectiveType) {
+netType = " (" + conn.effectiveType.toUpperCase() + ")";
+}
+if (online) {
+netEl.innerHTML = '<span class="dot-online"></span> Internet: Online' + netType;
+} else {
+netEl.innerHTML = '<span class="dot-offline"></span> Internet: Terputus (Offline)';
+}
+}
+updateNetworkInfo();
+window.addEventListener("online", updateNetworkInfo);
+window.addEventListener("offline", updateNetworkInfo);
+var connObj = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+if (connObj && connObj.addEventListener) {
+connObj.addEventListener("change", updateNetworkInfo);
+}
+
+if (navigator.getBattery) {
+navigator.getBattery().then(function(bat) {
+function renderBat() {
+var pct = Math.round(bat.level * 100);
+var cas = bat.charging ? " (Mengisi)" : "";
+var icon = bat.charging ? "⚡" : (pct <= 20 ? "🪫" : "🔋");
+document.getElementById("stat-batre").innerHTML = icon + " Baterai: " + pct + "%" + cas;
+}
+renderBat();
+bat.addEventListener("levelchange", renderBat);
+bat.addEventListener("chargingchange", renderBat);
+}).catch(function() {
+document.getElementById("stat-batre").innerHTML = "🔋 Baterai: Terproteksi Browser";
+});
+} else {
+document.getElementById("stat-batre").innerHTML = "🔋 Baterai: N/A (iOS/Safari)";
+}
+}
+initTelemetry();
+
+// 2. BANK 30 SOAL
 var soalData = [
 { q: "1. Mengapa Chrome lebih cepat menerima patch zero-day dibanding Samsung Browser?", o: ["Chrome tanpa Chromium", "Google pengembang langsung Chromium tanpa jeda adaptasi One UI", "Samsung tidak punya update", "Chrome khusus PC"], a: 1, w: "Google mengembangkan Chromium langsung, sedangkan Samsung butuh penyesuaian dengan One UI." },
 { q: "2. Skor CVSS untuk kerentanan kritis (sandbox escape / RCE) berada pada rentang...", o: ["0.1 - 3.9", "4.0 - 6.9", "7.0 - 8.9", "9.0 - 10.0"], a: 3, w: "Skor 9.0 - 10.0 adalah kategori Critical dengan dampak tertinggi." },
@@ -177,6 +545,7 @@ var soalData = [
 ];
 
 var pNama = "", pKelas = "", idx = 0, jwb = [], ragu = [], sisaDetik = 3600, tUjian = null, tMulai = 0, pelanggaran = 0, aktif = false, lastViol = 0;
+var initialWidth = 0;
 
 function p2(n) { return n < 10 ? "0" + n : "" + n; }
 setInterval(function() {
@@ -184,26 +553,114 @@ var d = new Date();
 document.getElementById("jam-live").textContent = p2(d.getHours()) + ":" + p2(d.getMinutes()) + ":" + p2(d.getSeconds()) + " WIB";
 }, 1000);
 
+// 3. SISTEM PENGUNCIAN LAYAR LAPIS GANDA
+function paksaFullscreen() {
+try {
+var el = document.documentElement;
+if (el.requestFullscreen) {
+var p = el.requestFullscreen();
+if (p && p.catch) p.catch(function() {});
+} else if (el.webkitRequestFullscreen) {
+el.webkitRequestFullscreen();
+}
+if (screen.orientation && screen.orientation.lock) {
+screen.orientation.lock("portrait").catch(function() {});
+}
+} catch (e) {}
+}
+
+function lepasFullscreen() {
+try {
+if (document.fullscreenElement || document.webkitFullscreenElement) {
+if (document.exitFullscreen) {
+var p = document.exitFullscreen();
+if (p && p.catch) p.catch(function() {});
+} else if (document.webkitExitFullscreen) {
+document.webkitExitFullscreen();
+}
+}
+} catch (e) {}
+}
+
+function kunciTombolBack() {
+try {
+history.pushState(null, null, location.href);
+window.onpopstate = function() {
+if (aktif) {
+history.pushState(null, null, location.href);
+catatPelanggaran("Mencoba menekan tombol Kembali (Back) untuk keluar dari ujian!");
+}
+};
+} catch (e) {}
+}
+
+window.addEventListener("beforeunload", function(e) {
+if (aktif) {
+e.preventDefault();
+e.returnValue = "Ujian sedang terkunci! Keluar dari halaman akan dihitung sebagai pelanggaran.";
+return e.returnValue;
+}
+});
+
+document.addEventListener("contextmenu", function(e) {
+if (aktif) e.preventDefault();
+});
+
 function catatPelanggaran(ket) {
 if (!aktif) return;
 var now = Date.now();
-if (now - lastViol < 1500) return;
+if (now - lastViol < 1600) return;
 lastViol = now;
+
 pelanggaran++;
 document.getElementById("txt-viol").textContent = "Pelanggaran: " + pelanggaran + " / 3";
+var lockBadge = document.getElementById("stat-kunci");
+lockBadge.className = "lock-badge warn";
+lockBadge.innerHTML = "⚠ Pelanggaran " + pelanggaran + "/3";
+
 if (pelanggaran >= 3) {
 selesaiUjian(true);
 } else {
-document.getElementById("m-title").textContent = "Pelanggaran Ke-" + pelanggaran + "!";
-document.getElementById("m-desc").textContent = ket + " Jika mencapai 3x pelanggaran, ujian berhenti dan nilai menjadi 0.";
+document.getElementById("m-title").textContent = "Pelanggaran Ke-" + pelanggaran + " Terdeteksi!";
+document.getElementById("m-desc").textContent = ket + " Layar akan dikunci ulang. Jika mencapai 3x pelanggaran, ujian otomatis berakhir dengan nilai 0.";
 document.getElementById("modal-viol").classList.remove("hidden");
 }
 }
 
-document.addEventListener("visibilitychange", function() { if (document.hidden && aktif) catatPelanggaran("Keluar dari halaman web / pindah aplikasi."); });
-window.addEventListener("blur", function() { if (aktif) catatPelanggaran("Membuka panel screenshot / rekam layar / keluar jendela."); });
-document.addEventListener("keyup", function(e) { if (aktif && (e.key === "PrintScreen" || e.keyCode === 44)) catatPelanggaran("Terdeteksi menekan tombol Screenshot."); });
+document.addEventListener("visibilitychange", function() {
+if (document.hidden && aktif) catatPelanggaran("Terdeteksi keluar dari halaman web / pindah aplikasi.");
+});
+window.addEventListener("blur", function() {
+if (aktif) catatPelanggaran("Terdeteksi membuka panel sistem (screenshot / rekam layar) atau keluar jendela.");
+});
+document.addEventListener("fullscreenchange", function() {
+if (!document.fullscreenElement && aktif) {
+catatPelanggaran("Terdeteksi keluar dari mode layar penuh (Fullscreen).");
+}
+});
+window.addEventListener("resize", function() {
+if (aktif && initialWidth > 0 && Math.abs(window.innerWidth - initialWidth) > 80) {
+catatPelanggaran("Terdeteksi mengaktifkan layar belah (Split-Screen) atau mengubah ukuran jendela.");
+}
+});
+document.addEventListener("keyup", function(e) {
+if (aktif && (e.key === "PrintScreen" || e.keyCode === 44)) catatPelanggaran("Terdeteksi menekan tombol Screenshot.");
+});
+document.addEventListener("keydown", function(e) {
+if (!aktif) return;
+if (
+e.key === "PrintScreen" || e.keyCode === 44 ||
+(e.metaKey && e.shiftKey) ||
+(e.ctrlKey && e.shiftKey && (e.key === "S" || e.key === "s")) ||
+(e.ctrlKey && (e.key === "c" || e.key === "C" || e.key === "u" || e.key === "U")) ||
+e.key === "F12"
+) {
+e.preventDefault();
+catatPelanggaran("Terdeteksi percobaan Screenshot / Rekam Layar / Pintasan Terlarang.");
+}
+});
 
+// 4. ALUR UJIAN
 function mulaiUjian() {
 pNama = document.getElementById("in-nama").value.trim();
 pKelas = document.getElementById("in-kelas").value.trim();
@@ -211,25 +668,42 @@ if (!pNama || !pKelas) {
 alert("Isi Nama Lengkap dan Kelas terlebih dahulu!");
 return;
 }
-idx = 0; pelanggaran = 0; aktif = true; tMulai = Date.now(); sisaDetik = 3600;
-jwb = []; ragu = [];
+
+idx = 0;
+pelanggaran = 0;
+aktif = true;
+tMulai = Date.now();
+sisaDetik = 3600;
+initialWidth = window.innerWidth;
+jwb = [];
+ragu = [];
 for (var i = 0; i < soalData.length; i++) { jwb.push(null); ragu.push(false); }
 
 document.getElementById("txt-nama").textContent = pNama;
 document.getElementById("txt-kelas").textContent = pKelas;
 document.getElementById("txt-viol").textContent = "Pelanggaran: 0 / 3";
+
+var lockBadge = document.getElementById("stat-kunci");
+lockBadge.className = "lock-badge";
+lockBadge.innerHTML = "🔒 Layar Terkunci";
+
 document.getElementById("hal-awal").classList.add("hidden");
-document.getElementById("hal-ujian").classList.remove("hidden");
+var examEl = document.getElementById("hal-ujian");
+examEl.classList.remove("hidden");
+triggerPageAnim(examEl);
 
 var tBox = document.getElementById("timer-ujian");
-tBox.classList.remove("hidden");
+tBox.classList.remove("hidden", "pill-red");
 clearInterval(tUjian);
 tUjian = setInterval(function() {
 sisaDetik--;
-tBox.textContent = p2(Math.floor(sisaDetik / 60)) + ":" + p2(sisaDetik % 60);
+if (sisaDetik <= 300) tBox.classList.add("pill-red");
+tBox.textContent = "Sisa: " + p2(Math.floor(sisaDetik / 60)) + ":" + p2(sisaDetik % 60);
 if (sisaDetik <= 0) selesaiUjian(false);
 }, 1000);
 
+kunciTombolBack();
+paksaFullscreen();
 buatPeta();
 tampilSoal();
 }
@@ -248,7 +722,12 @@ box.appendChild(b);
 }
 }
 
-function lompatSoal(n) { idx = n; tampilSoal(); }
+function lompatSoal(n) {
+var dir = n < idx ? "prev" : "next";
+idx = n;
+tampilSoal();
+triggerStageAnim(dir);
+}
 
 function tampilSoal() {
 var item = soalData[idx];
@@ -290,17 +769,33 @@ selesaiUjian(false);
 } else if (idx + arah >= 0 && idx + arah < soalData.length) {
 idx += arah;
 tampilSoal();
+triggerStageAnim(arah === -1 ? "prev" : "next");
 }
 }
-function tutupModal() { document.getElementById("modal-viol").classList.add("hidden"); }
+function tutupModal() {
+document.getElementById("modal-viol").classList.add("hidden");
+var lockBadge = document.getElementById("stat-kunci");
+lockBadge.className = "lock-badge";
+lockBadge.innerHTML = "🔒 Layar Terkunci";
+paksaFullscreen();
+}
 
 function selesaiUjian(kenaNol) {
 aktif = false;
 clearInterval(tUjian);
+lepasFullscreen();
+
+var lockBadge = document.getElementById("stat-kunci");
+lockBadge.className = "lock-badge";
+lockBadge.innerHTML = "🔓 Kunci Dilepas";
+
 document.getElementById("modal-viol").classList.add("hidden");
 document.getElementById("timer-ujian").classList.add("hidden");
 document.getElementById("hal-ujian").classList.add("hidden");
-document.getElementById("hal-hasil").classList.remove("hidden");
+
+var hasilEl = document.getElementById("hal-hasil");
+hasilEl.classList.remove("hidden");
+triggerPageAnim(hasilEl);
 
 var dur = Math.max(1, Math.round((Date.now() - tMulai) / 1000));
 var durStr = p2(Math.floor(dur / 60)) + ":" + p2(dur % 60);
@@ -311,8 +806,13 @@ if (jwb[i] === soalData[i].a) betul++; else salah++;
 var nilai = kenaNol ? 0 : Math.round((betul / soalData.length) * 100);
 
 document.getElementById("res-stat").textContent = kenaNol ? "PELANGGARAN 3X (NILAI 0)" : "UJIAN SELESAI";
-document.getElementById("res-skor").textContent = nilai;
-document.getElementById("res-skor").style.color = kenaNol ? "#dc2626" : "#1d4ed8";
+var skorEl = document.getElementById("res-skor");
+skorEl.textContent = nilai;
+skorEl.style.color = kenaNol ? "#dc2626" : "#1d4ed8";
+skorEl.classList.remove("score-anim");
+void skorEl.offsetWidth;
+skorEl.classList.add("score-anim");
+
 document.getElementById("res-info").textContent = pNama + " (" + pKelas + ") | Betul: " + betul + ", Salah: " + salah + " | Waktu: " + durStr + " | Pelanggaran: " + pelanggaran + "x";
 
 var key = "rank_cbt_putra";
